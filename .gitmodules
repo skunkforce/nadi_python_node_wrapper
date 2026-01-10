@@ -1,0 +1,6 @@
+[submodule "nadicpp"]
+	path = nadicpp
+	url = git@github.com:skunkforce/nadicpp.git
+[submodule "pybind11_json"]
+	path = pybind11_json
+	url = git@github.com:pybind/pybind11_json.git
