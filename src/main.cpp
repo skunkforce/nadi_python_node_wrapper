@@ -82,10 +82,9 @@ class python_wrapper_t{
         return NADI_OK;
     }
     public:
-    python_wrapper_t(nadicpp::callback cb, std::string_view init):out_(cb){
-        auto jini = json::parse(init);
-        if(jini.contains("script_path") && jini["script_path"].is_string()){
-            load_python_module(jini["script_path"]);
+    python_wrapper_t(nadicpp::callback cb, json init):out_(cb){
+        if(init.contains("script_path") && init["script_path"].is_string()){
+            load_python_module(init["script_path"]);
         }
         else{
             throw "missing script path";
